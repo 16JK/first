@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -c js/models.js)",
+      "Bash(node -c js/store.js)",
+      "Bash(node -c js/utils.js)",
+      "Bash(node -c js/charts.js)",
+      "Bash(node -c js/ui.js)",
+      "Bash(node -c js/app.js)",
+      "Bash(npm install:*)",
+      "Bash(npm config:*)",
+      "Bash(ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npm install)",
+      "Bash(ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ npx electron-builder --win portable)",
+      "Bash(ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npx electron-builder --win --dir)",
+      "Bash(ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npx electron --version)",
+      "Bash(ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ npx electron-builder --win dir)",
+      "Bash(npx electron:*)",
+      "Bash(npm ls:*)",
+      "Bash(ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --win dir --publish never)",
+      "Bash(ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npm install --save-dev electron-packager)",
+      "Bash(ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npx electron-packager . 随手记账 --platform=win32 --arch=x64 --out=release --overwrite --icon=)"
+    ]
+  }
+}

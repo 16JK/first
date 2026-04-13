@@ -1,0 +1,405 @@
+/* ==================== Buttons ==================== */
+.btn {
+    border: none;
+    border-radius: var(--btn-radius);
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 200ms ease;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 8px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+    opacity: 0.7;
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #3a7bc8;
+}
+
+.btn-danger {
+    background: var(--expense-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #d32f2f;
+}
+
+.btn-submit {
+    margin-top: 24px;
+    font-size: 18px;
+    padding: 14px 24px;
+}
+
+/* ==================== Amount Display (Add Page) ==================== */
+.amount-display {
+    text-align: center;
+    padding: 20px 0;
+    background: var(--bg-secondary);
+    border-radius: var(--card-radius);
+    margin-bottom: 16px;
+}
+
+.amount-symbol {
+    font-size: 24px;
+    color: var(--text-secondary);
+    vertical-align: top;
+    margin-right: 4px;
+}
+
+.amount-value {
+    font-size: 36px;
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+}
+
+/* ==================== Keypad ==================== */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.key {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 200ms ease;
+    -webkit-tap-highlight-color: transparent;
+    text-align: center;
+}
+
+.key:active {
+    background: var(--bg-tertiary);
+    transform: scale(0.96);
+}
+
+.key-delete {
+    color: var(--expense-color);
+}
+
+/* ==================== Type Toggle (Add Page) ==================== */
+.type-toggle {
+    display: inline-flex;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    padding: 3px;
+    margin-bottom: 16px;
+}
+
+.type-btn,
+.edit-type-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 8px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 200ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.type-btn-active,
+.edit-type-btn-active {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.type-btn:active,
+.edit-type-btn:active {
+    opacity: 0.7;
+}
+
+/* ==================== Chart Type Toggle ==================== */
+.chart-toggle {
+    display: inline-flex;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    padding: 3px;
+    margin-bottom: 16px;
+}
+
+.chart-type-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 200ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.chart-type-btn-active {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.chart-type-btn:active {
+    opacity: 0.7;
+}
+
+/* ==================== Form Inputs ==================== */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 14px;
+    transition: border-color 200ms ease;
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: var(--accent-color);
+}
+
+.form-input::placeholder {
+    color: var(--text-tertiary);
+}
+
+select.form-input {
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 12 12'%3E%3Cpath fill='%23999' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+}
+
+/* ==================== Search Bar ==================== */
+.search-bar input {
+    width: 100%;
+    padding: 10px 12px 10px 36px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 200ms ease;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 12px center;
+}
+
+.search-bar input:focus {
+    border-color: var(--accent-color);
+}
+
+.search-bar input::placeholder {
+    color: var(--text-tertiary);
+}
+
+/* ==================== Profile Card ==================== */
+.profile-card {
+    display: flex;
+    align-items: center;
+    padding: 20px 16px;
+}
+
+.profile-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-right: 16px;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-name {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.profile-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* ==================== Settings Card ==================== */
+.settings-card {
+    padding: 4px 0;
+}
+
+.settings-card .settings-title {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    padding: 8px 16px;
+    font-weight: 500;
+}
+
+.settings-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: background 200ms ease;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.settings-item:last-child {
+    border-bottom: none;
+}
+
+.settings-item:active {
+    background: var(--bg-tertiary);
+}
+
+.settings-icon {
+    font-size: 18px;
+    margin-right: 12px;
+    width: 24px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.settings-text {
+    flex: 1;
+    font-size: 15px;
+}
+
+.settings-value {
+    font-size: 14px;
+    color: var(--text-tertiary);
+    margin-right: 4px;
+}
+
+.settings-arrow {
+    color: var(--text-tertiary);
+    font-size: 14px;
+}
+
+/* ==================== Theme Switch ==================== */
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: var(--bg-tertiary);
+    border-radius: 26px;
+    transition: background 200ms ease;
+    border: 1px solid var(--border-color);
+}
+
+.switch-slider::before {
+    content: '';
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 2px;
+    bottom: 2px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 200ms ease;
+}
+
+.theme-switch input:checked + .switch-slider {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.theme-switch input:checked + .switch-slider::before {
+    transform: translateX(22px);
+}
+
+/* ==================== Confirm Text ==================== */
+.confirm-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* ==================== About Content ==================== */
+.about-content {
+    text-align: center;
+    padding: 16px 0;
+}
+
+.about-content h4 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.about-content p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+/* ==================== Chart Card ==================== */
+.chart-card {
+    padding: 12px;
+}
+
+.chart-card canvas {
+    max-width: 100%;
+}
+
+/* ==================== Utility ==================== */
+.text-income { color: var(--income-color); }
+.text-expense { color: var(--expense-color); }
+.text-balance { color: var(--balance-color); }
+
+.hidden { display: none !important; }

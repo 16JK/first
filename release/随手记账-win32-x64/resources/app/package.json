@@ -1,0 +1,47 @@
+{
+  "name": "suishoujizhang",
+  "version": "1.0.0",
+  "description": "随手记账 - 一款简洁的移动端记账应用",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "build:portable": "electron-builder --win portable",
+    "build:all": "electron-builder --win portable nsis"
+  },
+  "build": {
+    "appId": "com.suishoujizhang.app",
+    "productName": "随手记账",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "index.html",
+      "css/**/*",
+      "js/**/*",
+      "main.js",
+      "preload.js"
+    ],
+    "win": {
+      "sign": null,
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "随手记账 ${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "随手记账 Portable ${version}.exe"
+    },
+    "electronVersion": "33.3.1"
+  },
+  "devDependencies": {
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "electron-packager": "^17.1.2"
+  }
+}

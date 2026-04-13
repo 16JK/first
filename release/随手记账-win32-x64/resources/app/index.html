@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>随手记账</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</head>
+<body>
+    <!-- ==================== Home Page ==================== -->
+    <div id="page-home" class="page page-active">
+        <div class="page-header">
+            <h1>首页</h1>
+        </div>
+
+        <div class="card summary-card" id="home-summary"></div>
+
+        <div class="card budget-card" id="home-budget"></div>
+
+        <div class="card trend-card">
+            <div class="trend-header"><span>近7天趋势</span></div>
+            <canvas id="home-trend-chart" height="120"></canvas>
+        </div>
+
+        <div class="card today-card">
+            <div class="today-header">
+                <span>今日收支</span>
+                <span class="today-count" id="today-count">0 笔</span>
+            </div>
+            <div id="home-today-tx"></div>
+        </div>
+    </div>
+
+    <!-- ==================== Bills Page ==================== -->
+    <div id="page-bills" class="page">
+        <div class="page-header">
+            <h1>账单</h1>
+        </div>
+
+        <div class="filter-bar">
+            <div class="search-bar">
+                <input type="text" id="bills-search" placeholder="搜索备注或分类...">
+            </div>
+            <select id="filter-type" class="filter-select">
+                <option value="all">全部</option>
+                <option value="expense">支出</option>
+                <option value="income">收入</option>
+            </select>
+        </div>
+
+        <div id="bills-list">
+            <div class="empty-state">
+                <div class="empty-icon">📄</div>
+                <div class="empty-text">暂无账单记录</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Add Transaction Page ==================== -->
+    <div id="page-add" class="page">
+        <div class="page-header">
+            <h1>记一笔</h1>
+        </div>
+
+        <div class="type-toggle" id="add-type-toggle"></div>
+
+        <div class="amount-display">
+            <span class="amount-symbol">¥</span>
+            <span class="amount-value" id="add-amount-display">0.00</span>
+        </div>
+        <input type="hidden" id="add-amount-input" value="0">
+
+        <div class="keypad" id="keypad">
+            <button class="key" data-key="1">1</button>
+            <button class="key" data-key="2">2</button>
+            <button class="key" data-key="3">3</button>
+            <button class="key" data-key="4">4</button>
+            <button class="key" data-key="5">5</button>
+            <button class="key" data-key="6">6</button>
+            <button class="key" data-key="7">7</button>
+            <button class="key" data-key="8">8</button>
+            <button class="key" data-key="9">9</button>
+            <button class="key" data-key=".">.</button>
+            <button class="key" data-key="0">0</button>
+            <button class="key key-delete" data-key="delete">&#9003;</button>
+        </div>
+
+        <div class="section-title">分类</div>
+        <div class="category-grid" id="add-category-grid"></div>
+
+        <div class="form-group">
+            <label class="form-label">日期</label>
+            <input type="date" id="add-date" class="form-input">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">账户</label>
+            <div id="add-account-selector"></div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">备注</label>
+            <input type="text" id="add-note" class="form-input" placeholder="写点备注...">
+        </div>
+
+        <button class="btn btn-primary btn-submit" id="add-submit">保存</button>
+    </div>
+
+    <!-- ==================== Stats Page ==================== -->
+    <div id="page-stats" class="page">
+        <div class="page-header">
+            <h1>统计</h1>
+        </div>
+
+        <div class="month-selector">
+            <button class="month-btn" id="stats-prev-month">&lt;</button>
+            <span class="month-label" id="stats-month-label">2026年4月</span>
+            <button class="month-btn" id="stats-next-month">&gt;</button>
+        </div>
+
+        <div class="chart-toggle">
+            <button class="chart-type-btn active" data-type="pie">饼图</button>
+            <button class="chart-type-btn" data-type="bar">柱状图</button>
+            <button class="chart-type-btn" data-type="trend">趋势图</button>
+        </div>
+
+        <div class="card chart-card">
+            <canvas id="stats-chart" height="250"></canvas>
+        </div>
+
+        <div class="card ranking-card">
+            <div class="ranking-title">分类排行</div>
+            <div id="stats-ranking">
+                <div class="empty-state">
+                    <div class="empty-icon">🏆</div>
+                    <div class="empty-text">暂无排行数据</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Profile / Mine Page ==================== -->
+    <div id="page-mine" class="page">
+        <div class="page-header">
+            <h1>我的</h1>
+        </div>
+
+        <div class="card profile-card">
+            <div class="profile-avatar">我</div>
+            <div class="profile-info">
+                <div class="profile-name">记账用户</div>
+                <div class="profile-desc">已记账 <span id="days-count">0</span> 天</div>
+            </div>
+        </div>
+
+        <div class="card settings-card">
+            <div class="settings-title">账户管理</div>
+            <div class="settings-item" id="open-account-modal-btn">
+                <span class="settings-icon">&#128179;</span>
+                <span class="settings-text">管理账户</span>
+                <span class="settings-arrow">&gt;</span>
+            </div>
+        </div>
+
+        <div class="card settings-card">
+            <div class="settings-title">预算设置</div>
+            <div class="settings-item" id="open-budget-modal-btn">
+                <span class="settings-icon">&#128200;</span>
+                <span class="settings-text">月度预算</span>
+                <span class="settings-value" id="budget-display-value">未设置</span>
+                <span class="settings-arrow">&gt;</span>
+            </div>
+        </div>
+
+        <div class="card settings-card">
+            <div class="settings-title">数据管理</div>
+            <div class="settings-item" id="export-data-btn">
+                <span class="settings-icon">&#128229;</span>
+                <span class="settings-text">导出数据</span>
+                <span class="settings-arrow">&gt;</span>
+            </div>
+            <div class="settings-item" id="clear-data-btn">
+                <span class="settings-icon">&#128465;</span>
+                <span class="settings-text">清空数据</span>
+                <span class="settings-arrow">&gt;</span>
+            </div>
+        </div>
+
+        <div class="card settings-card">
+            <div class="settings-title">外观</div>
+            <div class="settings-item">
+                <span class="settings-icon">&#127769;</span>
+                <span class="settings-text">深色模式</span>
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-toggle-checkbox">
+                    <span class="switch-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="card settings-card">
+            <div class="settings-title">关于</div>
+            <div class="settings-item" id="open-about-btn">
+                <span class="settings-icon">&#9432;</span>
+                <span class="settings-text">关于应用</span>
+                <span class="settings-arrow">&gt;</span>
+            </div>
+        </div>
+
+        <div class="card settings-card">
+            <div class="settings-title">账户列表</div>
+            <div id="mine-accounts-list"></div>
+        </div>
+
+        <div style="text-align: center; padding: 20px; color: var(--text-tertiary); font-size: 12px;">
+            随手记账 v1.0.0
+        </div>
+    </div>
+
+    <!-- ==================== Bottom Navigation ==================== -->
+    <nav class="bottom-nav">
+        <div class="nav-tab nav-tab-active" data-page="home">
+            <span class="nav-icon">&#127968;</span>
+            <span class="nav-label">首页</span>
+        </div>
+        <div class="nav-tab" data-page="bills">
+            <span class="nav-icon">&#128196;</span>
+            <span class="nav-label">账单</span>
+        </div>
+        <div class="nav-tab" data-page="add">
+            <span class="nav-icon">&#65039;</span>
+            <span class="nav-label">记账</span>
+        </div>
+        <div class="nav-tab" data-page="stats">
+            <span class="nav-icon">&#128202;</span>
+            <span class="nav-label">统计</span>
+        </div>
+        <div class="nav-tab" data-page="mine">
+            <span class="nav-icon">&#128100;</span>
+            <span class="nav-label">我的</span>
+        </div>
+    </nav>
+
+    <!-- ==================== Toast Container ==================== -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ==================== Account Modal ==================== -->
+    <div class="modal-overlay" id="account-modal" style="display: none;">
+        <div class="modal-content modal-bottom-sheet">
+            <div class="modal-header">
+                <h3>管理账户</h3>
+                <button class="modal-close" data-modal="account-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="account-modal-list"></div>
+                <div class="form-group">
+                    <input type="text" id="account-name-input" class="form-input" placeholder="账户名称">
+                </div>
+                <div class="form-group">
+                    <input type="number" id="account-balance-input" class="form-input" placeholder="初始余额（可选）">
+                </div>
+                <button class="btn btn-primary" id="add-account-btn">添加账户</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Budget Modal ==================== -->
+    <div class="modal-overlay" id="budget-modal" style="display: none;">
+        <div class="modal-content modal-bottom-sheet">
+            <div class="modal-header">
+                <h3>设置月度预算</h3>
+                <button class="modal-close" data-modal="budget-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <input type="number" id="budget-amount-input" class="form-input" placeholder="请输入预算金额">
+                </div>
+                <button class="btn btn-primary" id="save-budget-btn">保存预算</button>
+                <button class="btn btn-danger" id="clear-budget-btn">清除预算</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Edit Transaction Modal ==================== -->
+    <div class="modal-overlay" id="edit-tx-modal" style="display: none;">
+        <div class="modal-content modal-bottom-sheet">
+            <div class="modal-header">
+                <h3>编辑记录</h3>
+                <button class="modal-close" data-modal="edit-tx-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="type-toggle" id="edit-type-toggle">
+                    <button class="edit-type-btn" data-type="expense">支出</button>
+                    <button class="edit-type-btn" data-type="income">收入</button>
+                </div>
+                <div class="amount-display">
+                    <span class="amount-symbol">¥</span>
+                    <span class="amount-value" id="edit-amount-display">0.00</span>
+                </div>
+                <input type="hidden" id="edit-amount-input">
+                <div class="category-grid" id="edit-category-grid"></div>
+                <div class="form-group">
+                    <label class="form-label">日期</label>
+                    <input type="date" id="edit-date" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">备注</label>
+                    <input type="text" id="edit-note" class="form-input" placeholder="修改备注...">
+                </div>
+                <button class="btn btn-primary" id="save-edit-btn">保存修改</button>
+                <button class="btn btn-danger" id="delete-tx-btn">删除记录</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== About Modal ==================== -->
+    <div class="modal-overlay" id="about-modal" style="display: none;">
+        <div class="modal-content modal-bottom-sheet">
+            <div class="modal-header">
+                <h3>关于</h3>
+                <button class="modal-close" data-modal="about-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="about-content">
+                    <h4>随手记账</h4>
+                    <p>版本 1.0.0</p>
+                    <p>一款简洁的移动记账应用</p>
+                    <p>数据存储于本地浏览器</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/models.js" defer></script>
+    <script src="js/store.js" defer></script>
+    <script src="js/utils.js" defer></script>
+    <script src="js/charts.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>
